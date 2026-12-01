@@ -1,0 +1,14 @@
+target/
+.idea/
+*.iml
+*.iws
+out/
+.vscode/
+.DS_Store
+.env
+*.env
+application-local.yml
+*.pem
+*.key
+*.log
+logs/

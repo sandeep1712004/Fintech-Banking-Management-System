@@ -1,0 +1,45 @@
+
+spring:
+  application:
+    name: banking-management-system
+
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/banking
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+
+  bootstrap:
+    admin-email: ${ADMIN_EMAIL:admin@bank.local}
+    admin-password: ${ADMIN_PASSWORD:}
+    manager-email: ${MANAGER_EMAIL:manager@bank.local}
+    manager-password: ${MANAGER_PASSWORD:}
